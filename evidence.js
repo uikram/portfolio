@@ -25,7 +25,7 @@ window.EVIDENCE = {
     ["P", "Season of onset", 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
     ["E", "Emotional wellbeing", 3, 0, 1, 1, 0, 0, 1, 0, 0, 2],
     ["E", "General psychological health", 3, 0, 0, 3, 0, 0, 0, 0, 0, 0],
-    ["E", "Parental emotional health", 3, 0, 0, 2, 0, 0, 0, 0, 0, 0],
+    ["E", "Parental emotional health", 2, 0, 0, 2, 0, 0, 1, 0, 0, 0],
     ["E", "Stress and diabetes distress", 1, 0, 0, 2, 0, 0, 0, 0, 0, 1],
     ["E", "Self-care confidence", 1, 1, 0, 0, 0, 0, 0, 0, 0, 0],
     ["E", "Child self-control", 1, 0, 0, 0, 0, 0, 0, 0, 0, 1],
