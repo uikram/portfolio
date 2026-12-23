@@ -15,20 +15,21 @@ window.SITE = {
   seeking: "I am looking for a funded PhD position starting in Fall 2027 in multimodal AI, vision-language models and computer vision for healthcare and biomedical imaging. I am also open to research collaborations.",
   topics: ["Vision-language models", "Quantitative phase imaging", "Trustworthy evaluation", "Healthcare AI"],
   thread: [
-    { k: "Rare classes", t: "The model that delineated cells best stopped predicting two or three of four cell classes in two of three seeds.", ref: "" },
+    { k: "Rare classes", t: "The model with the best per-cell phase accuracy stopped predicting two or three of four cell classes in two of three seeds.", ref: "" },
     { k: "Measurement, not overlap", t: "Moving every boundary out by one pixel changed dry mass by 4.8% while Dice stayed at 0.974.", ref: "" },
     { k: "Timing and evidence", t: "A fluent generative VLM scored 51.25% under linear probing against 85.95% for CLIP, and ran 11.7× over the loop’s 37.77 ms bound.", ref: "" }
   ],
   papers: [
     {
-      id: "M2", status: "Accepted", statusClass: "accepted", venue: "Applied Physics B: Lasers and Optics", year: "2026",
+      id: "M2", status: "Published", statusClass: "published", venue: "Applied Physics B: Lasers and Optics 133, 10", year: "2027",
+      doi: "https://doi.org/10.1007/s00340-026-08762-6",
       topic: "imaging",
       title: "Physics-Aware Lightweight Segmentation for Quantitative Holographic Cell Analysis with Optical Mass Preservation",
       authors: ["Usama Ikram", "Youhyun Kim", "Inkyu Moon"],
       code: "https://github.com/uikram/Physics-Aware-Lightweight-Segmentation-for-Quantitative-Holographic-Cell-Analysis-with-Optical-Mass-",
       tldr: "Treats each predicted cell boundary as the region over which phase is integrated into dry mass, and adds a cell-level integrated-phase loss (cIPP) to Dice for LoRA-adapted EdgeSAM, MobileSAM and MobileNet-UNet.",
       metrics: [
-        { v: "12 / 12", l: "paired runs per architecture improved by cIPP (Holm-adjusted p = 0.0029), Dice unchanged" },
+        { v: "12 / 12", l: "paired runs per architecture improved by cIPP (Holm-adjusted p = 0.0029), with no significant change in mean Dice" },
         { v: "59.9% → 77.5%", l: "EdgeSAM cells within 5% of reference integrated phase, Dice only → Dice + cIPP" },
         { v: "90.9%", l: "MobileSAM (r = 32) cells within 5%, all four classes kept in every seed" }
       ],
@@ -42,15 +43,17 @@ window.SITE = {
       ],
       notes: [
         "Across 315 runs (three architectures, four LoRA ranks and full fine-tuning, seven losses, three seeds) on 248 phase maps; results on 66 test images and 2,563 scored cells.",
-        "MobileNet-UNet delineated cells best (93.4% within 5%) but lost two or three of four classes in two of three seeds: a failure an average score hides.",
-        "Over 47 days of storage, predicted dry mass carried a storage-dependent bias that could be mistaken for biological change."
+        "The gain differed by model: a median of 16.4 points for EdgeSAM, 25.5 for MobileNet-UNet and 1.5 for MobileSAM, where it was not significant with cells as the unit of analysis.",
+        "MobileNet-UNet had the best per-cell phase accuracy (93.4% within 5%) but lost two or three of four classes in two of three seeds, so delineation and classification have to be checked separately.",
+        "Over 47 days of storage, predicted dry mass carried a storage-dependent bias that could be mistaken for biological change.",
+        "All data come from one sample series of three donors, so the results still need independent confirmation. Figures from the open-access article (CC BY-NC-ND 4.0)."
       ]
     },
     {
-      id: "M1", status: "Under review", statusClass: "review", venue: "Manuscript under review", year: "",
+      id: "M1", status: "Under review", statusClass: "review", venue: "Optics and Lasers in Engineering", year: "",
       topic: "imaging",
       title: "Joint Phase Reconstruction and Cell Segmentation from Raw Holograms for Per-Cell Dry-Mass Measurement",
-      authors: ["Usama Ikram", "Inkyu Moon"],
+      authors: ["Usama Ikram", "Youhyun Kim", "Inkyu Moon"],
       code: "https://github.com/uikram/End-to-End-Lightweight-Holographic-Reconstruction-and-Quantitative-Cell-Analysis",
       tldr: "One 9.6M-parameter network with two decoders maps a raw off-axis or in-line hologram to a quantitative phase map and a cell mask in 8.39 ms, followed by a fixed per-cell dry-mass measurement chain.",
       metrics: [
@@ -91,7 +94,7 @@ window.SITE = {
         { src: "assets/m3_fig3_degradation_curves.png", cap: "Zero-shot accuracy moves while linear-probe accuracy holds." }
       ],
       notes: [
-        "LoRA trained 0.65% of CLIP’s parameters; linear-probe accuracy held (85.69% vs 85.95%) while zero-shot rose 6.05% on EuroSAT and fell 4.37% on object-centric data.",
+        "LoRA trained 0.65% of CLIP’s parameters; linear-probe accuracy held (85.69% vs 85.95%) while zero-shot rose 6.05 points on EuroSAT and fell 4.37 points on average on four object-centric datasets.",
         "The generative model’s visual encoder took 8.25 ms; autoregressive decoding caused most of its 442 ms.",
         "Stability was checked in software-in-the-loop simulation, not on a physical robot."
       ]
@@ -99,21 +102,26 @@ window.SITE = {
     {
       id: "M4", status: "Under revision", statusClass: "revision", venue: "Pediatric Diabetes", year: "",
       topic: "health",
-      title: "Determinants of Glycaemic Outcomes in Children and Adolescents with Type 1 Diabetes: A Systematic Review and Evidence Map",
+      title: "Determinants of Glycemic Outcomes in Children and Adolescents with Type 1 Diabetes: A Systematic Review and Evidence Map",
       authors: ["Usama Ikram†", "Abey Jose", "Francisca C. Eyzaguirre", "Alejandro Mac Cawley"],
       code: null,
-      tldr: "A PROSPERO-registered systematic review (CRD420251045872) with co-authors at the University of Limerick and Pontificia Universidad Católica de Chile that organises the evidence into the PEARL framework. † corresponding author.",
+      tldr: "A PROSPERO-registered systematic review (CRD420251045872) with co-authors at the University of Limerick and Pontificia Universidad Católica de Chile that maps how many studies tested each determinant, in which direction, and how often the result was significant, organised into the PEARL framework. † corresponding author.",
       metrics: [
-        { v: "5,406 → 63", l: "records screened from four databases to included studies" },
-        { v: "47 / 297", l: "determinants and tested associations in the five-domain PEARL framework" },
-        { v: "68% vs 100%", l: "associations reaching significance: physiology (101/148) vs emotional wellbeing (26/26)" }
+        { v: "5,406 → 57", l: "records identified to studies included" },
+        { v: "48 / 350", l: "determinants and factor–study pairs in the five-domain PEARL framework" },
+        { v: "33% vs 75%", l: "pairs reaching p < 0.05: physiology (56/170) vs emotional wellbeing (21/28)" }
       ],
-      chart: { title: "Share of tested associations reaching significance, by domain", unit: "%", max: 100,
-        bars: [ ["Emotional (26/26)", 100], ["Autonomy (19/21)", 90], ["Relationships (30/35)", 86], ["Lifestyle (52/67)", 78], ["Physiology (101/148)", 68, true] ] },
-      figs: [ { src: "assets/m4_fig4_pearl_framework.svg", cap: "The PEARL framework: five domains, 47 determinants, study counts per factor." } ],
+      chart: { title: "Share of factor–study pairs reaching p < 0.05, by domain", unit: "%", max: 100,
+        bars: [ ["Emotional (21/28)", 75], ["Autonomy (25/37)", 68], ["Relationships (24/45)", 53], ["Lifestyle (36/70)", 51], ["Physiology (56/170)", 33, true] ] },
+      figs: [ 
+        { src: "assets/m4_fig2_pearl_framework.png", cap: "The PEARL framework: 48 determinants in 12 sub-domains and five domains, with the number of studies testing each." },
+        { src: "assets/m4_fig3_evidence_distribution.jpg", cap: "Share of factors against share of evidence, and the highest significance threshold reached, by domain." },
+        { src: "assets/m4_fig4_evidence_map.jpg", cap: "Evidence map of the 48 factors: studies reporting better or poorer glycemic control, by significance threshold." } ],
       notes: [
         "Two reviewers screened independently at every stage; quality appraised with MMAT; reported to PRISMA 2020.",
-        "The most consistent results came from the smallest evidence base, a pattern potentially reflecting selective reporting."
+        "The smaller the literature, the larger its share of significant results. This may reflect selective reporting and statistical power, not how much a determinant matters.",
+        "Duration of diabetes was tested in 26 studies: nine linked it to poorer control at p < 0.05 and none to better. Sex was tested in 33 and reached p < 0.05 in only five.",
+        "Direction and p-value tier were recorded, but not effect size, so the map shows where evidence sits, not how large each effect is."
       ]
     }
   ],
@@ -121,11 +129,11 @@ window.SITE = {
     { t: "Reliability-aware prioritisation of type 1 diabetes patients", d: "With Prof. Alejandro Mac Cawley: prioritising patients for appointments by clinical need rather than waiting time, using the public MetaboNet dataset, with a planned second stage on allocating patients to hospitals and doctors. Ongoing; no results yet." }
   ],
   experience: [
-    { when: "Sep 2025 – Present", what: "Graduate Researcher", where: "IIVS Laboratory, DGIST, Daegu", pts: [
+    { when: "Aug 2025 – Present", what: "Graduate Researcher", where: "IIVS Laboratory, DGIST, Daegu", pts: [
       "Physics-aware segmentation and learned hologram reconstruction for quantitative phase imaging.",
       "Representation and latency evaluation of vision-language models inside real-time control loops." ] },
     { when: "Aug 2025 – Present", what: "International collaboration", where: "PUC Chile and University of Limerick", pts: [
-      "Led a PROSPERO-registered review of 63 studies on glycaemic outcomes in paediatric type 1 diabetes.",
+      "Led a PROSPERO-registered review of 57 studies on glycaemic outcomes in paediatric type 1 diabetes.",
       "Ongoing work on reliability-aware patient prioritisation." ] },
     { when: "Jul 2025 – Sep 2025", what: "AI and ML Scientist", where: "NASTP, Rawalpindi", pts: [
       "Built end-to-end vision pipelines with YOLO detection and region-of-interest segmentation for defence surveillance.",
@@ -142,8 +150,8 @@ window.SITE = {
       "Supervised sensor installation visits and presented quality and scrap-reduction reports to clients." ] }
   ],
   education: [
-    { when: "Sep 2025 – Jun 2027 (expected)", what: "MS in Artificial Intelligence", where: "DGIST, Republic of Korea", d: "Advisor: Prof. Inkyu Moon · GPA 3.86 / 4.30 · Optical Signal Processing (A+), Biomedical Programming (A+), Convex Optimization (A0)" },
-    { when: "Sep 2019 – Jun 2023", what: "Bachelor of Electrical Engineering", where: "NUST, Pakistan", d: "CGPA 3.27 / 4.00 · Thesis (A): early detection of Alzheimer’s disease on edge devices, advised by Dr Naeem Ul Islam and Dr Kamran Aziz Bhatti", code: "https://github.com/uikram/Early-Detection-of-Alzheimer-s-Disease" }
+    { when: "Aug 2025 – Aug 2027 (expected)", what: "MS in Artificial Intelligence", where: "DGIST, Republic of Korea", d: "Advisor: Prof. Inkyu Moon · GPA 3.86 / 4.30 · Optical Signal Processing (A+), Biomedical Programming (A+), Convex Optimization (A0)" },
+    { when: "Sep 2019 – Jun 2023", what: "Bachelor of Electrical Engineering", where: "NUST, Pakistan", d: "CGPA 3.27 / 4.00 · Thesis (A): early detection of Alzheimer’s disease on edge devices, advised by Dr Ahsan Shahzad", code: "https://github.com/uikram/Early-Detection-of-Alzheimer-s-Disease" }
   ],
   honours: [
     { t: "DGIST Government Scholarship", d: "DGIST", when: "Aug 2025 – Present" },
@@ -159,5 +167,5 @@ window.SITE = {
     ["Deployment", "ONNX Runtime, FP16/FP32, latency and energy profiling, RK3588, Jetson Nano"]
   ],
   updated: "December 2026",
-  statusLine: "One manuscript accepted; three under review or revision."
+  statusLine: "One published in Applied Physics B; three under review or revision."
 };

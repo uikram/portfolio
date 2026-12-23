@@ -32,6 +32,7 @@
     }
     step(0.016, 0.016);
     if (!REDUCED) requestAnimationFrame(frame);
+    else new ResizeObserver(() => step(t, 0)).observe(canvas);   // a resize clears the canvas
   }
 
   function pointer(canvas) {
@@ -268,7 +269,6 @@
      2. LAB 01: Animated Multi-Cell Segmentation & Dry-Mass Boundary Scanner
      ========================================================================= */
   function boundaryLab(canvas, opts = {}) {
-    const { ctx, size } = makeCanvas(canvas);
     let shiftPx = 0;
     const cells = [
       { x: 0.27, y: 0.38, r: 0.145, vx: 0.012, vy: 0.008, k: 0, ph: 0.4, rot: 0.14 },
@@ -294,7 +294,12 @@
       });
     }
     updateReadout(0);
+    if (window.WAVE && window.WAVE.boundary(canvas, { shift: () => shiftPx })) {
+      if (opts.slider) opts.slider.addEventListener('input', () => canvas.dispatchEvent(new Event('repaint')));
+      return;
+    }
 
+    const { ctx, size } = makeCanvas(canvas);
     runLoop(canvas, (t, dt) => {
       const [W, H] = size();
       const S = Math.min(W, H);
@@ -493,92 +498,11 @@
   }
 
   /* =========================================================================
-     4. LAB 05: Five-Domain PEARL Healthcare Network (M4)
-     ========================================================================= */
-  function pearlNetwork(canvas) {
-    const { ctx, size } = makeCanvas(canvas);
-    const ptr = pointer(canvas);
-    const domains = [
-      { id: 'P', name: 'Physiology', sub: '148 assoc · 68%', col: '#2dd4bf', r: 22, ang: -Math.PI / 2 },
-      { id: 'E', name: 'Emotional', sub: '26 assoc · 100%', col: '#fbbf24', r: 15, ang: -Math.PI / 2 + (Math.PI * 2) / 5 },
-      { id: 'A', name: 'Autonomy', sub: '21 assoc · 90%', col: '#60a5fa', r: 14, ang: -Math.PI / 2 + (Math.PI * 4) / 5 },
-      { id: 'R', name: 'Relationships', sub: '35 assoc · 86%', col: '#c084fc', r: 16, ang: -Math.PI / 2 + (Math.PI * 6) / 5 },
-      { id: 'L', name: 'Lifestyle', sub: '67 assoc · 78%', col: '#34d399', r: 18, ang: -Math.PI / 2 + (Math.PI * 8) / 5 }
-    ];
-    const packets = Array.from({ length: 18 }, (_, i) => ({
-      d: i % 5, q: Math.random(), sp: 0.22 + Math.random() * 0.22, dir: i % 2 === 0 ? 1 : -1
-    }));
-
-    runLoop(canvas, (t) => {
-      const [W, H] = size();
-      ctx.fillStyle = '#0c1424';
-      ctx.fillRect(0, 0, W, H);
-      const cx = W * 0.5, cy = H * 0.52, orbitX = Math.min(W * 0.34, 210 * DPR), orbitY = Math.min(H * 0.34, 108 * DPR);
-
-      // Compute gently breathing node positions
-      const pos = domains.map((d, i) => {
-        const a = d.ang + Math.sin(t * 0.45 + i) * 0.04;
-        return { ...d, x: cx + Math.cos(a) * orbitX, y: cy + Math.sin(a) * orbitY };
-      });
-
-      // Outer pentagon & spokes to center
-      pos.forEach((n, i) => {
-        const next = pos[(i + 1) % pos.length];
-        ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
-        ctx.lineWidth = 1 * DPR;
-        ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(next.x, next.y); ctx.stroke();
-
-        ctx.strokeStyle = 'rgba(45, 212, 191, 0.24)';
-        ctx.lineWidth = 1.3 * DPR;
-        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(n.x, n.y); ctx.stroke();
-      });
-
-      // Travelling luminous particles along spokes
-      packets.forEach(p => {
-        const q = (p.q + t * p.sp) % 1;
-        const n = pos[p.d];
-        const f = p.dir > 0 ? q : 1 - q;
-        const px = cx + (n.x - cx) * f, py = cy + (n.y - cy) * f;
-        ctx.fillStyle = n.col;
-        ctx.shadowColor = n.col; ctx.shadowBlur = 10 * DPR;
-        ctx.beginPath(); ctx.arc(px, py, 2.8 * DPR, 0, Math.PI * 2); ctx.fill();
-        ctx.shadowBlur = 0;
-      });
-
-      // Central Glycaemic Outcomes hub
-      const cg = ctx.createRadialGradient(cx, cy, 2, cx, cy, 34 * DPR);
-      cg.addColorStop(0, 'rgba(45, 212, 191, 0.45)');
-      cg.addColorStop(1, 'rgba(12, 20, 36, 0)');
-      ctx.fillStyle = cg;
-      ctx.beginPath(); ctx.arc(cx, cy, 34 * DPR, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#131d2f'; ctx.strokeStyle = '#2dd4bf'; ctx.lineWidth = 2 * DPR;
-      ctx.beginPath(); ctx.arc(cx, cy, 24 * DPR, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#f8fafc'; ctx.font = `600 ${10 * DPR}px "JetBrains Mono", monospace`; ctx.textAlign = 'center';
-      ctx.fillText('PEARL', cx, cy + 3.5 * DPR);
-
-      // Domain nodes + labels
-      pos.forEach(n => {
-        const hover = ptr.inside && Math.hypot(ptr.x * W - n.x, ptr.y * H - n.y) < 34 * DPR;
-        const rad = (n.r + (hover ? 3 : 0)) * DPR;
-        ctx.fillStyle = '#0f1726'; ctx.strokeStyle = n.col; ctx.lineWidth = (hover ? 2.8 : 1.8) * DPR;
-        ctx.shadowColor = n.col; ctx.shadowBlur = (hover ? 16 : 6) * DPR;
-        ctx.beginPath(); ctx.arc(n.x, n.y, rad, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.shadowBlur = 0;
-        ctx.fillStyle = n.col; ctx.font = `600 ${11 * DPR}px "JetBrains Mono", monospace`;
-        ctx.fillText(n.id, n.x, n.y + 4 * DPR);
-        ctx.fillStyle = '#f1f5f9'; ctx.font = `500 ${11.5 * DPR}px Inter, sans-serif`;
-        const ly = n.y < cy ? n.y - rad - 16 * DPR : n.y + rad + 14 * DPR;
-        ctx.fillText(n.name, n.x, ly);
-        ctx.fillStyle = '#94a3b8'; ctx.font = `400 ${9.5 * DPR}px "JetBrains Mono", monospace`;
-        ctx.fillText(n.sub, n.x, ly + 13 * DPR);
-      });
-    });
-  }
-
-  /* =========================================================================
      5. MINI ANIMATED PREVIEWS FOR EACH MANUSCRIPT CARD (M1, M2, M3, M4)
      ========================================================================= */
   function miniPreview(canvas, paperId) {
+    if (paperId === 'M1' && window.WAVE && window.WAVE.hologram(canvas, { n: 7, R: 0.17 })) return;
+    if (paperId === 'M2' && window.WAVE && window.WAVE.boundary(canvas, { count: 9, R: 0.15 })) return;
     if (paperId === 'M1' && window.VIZ && window.VIZ.hologram) {
       window.VIZ.hologram(canvas, { n: 7 });
       return;
@@ -592,7 +516,7 @@
       return;
     }
     if (paperId === 'M4') {
-      pearlNetwork(canvas);
+      window.PEARL.mini(canvas);
     }
   }
 
@@ -679,5 +603,5 @@
     });
   }
 
-  window.SCENES = { heroCell3D, boundaryLab, controlLoop, pearlNetwork, miniPreview, contactManifold3D };
+  window.SCENES = { heroCell3D, boundaryLab, controlLoop, miniPreview, contactManifold3D };
 })();

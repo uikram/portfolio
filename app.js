@@ -28,7 +28,10 @@
 
   /* 2. Hero — Clean Academic Introduction (Original Wording) + Living 3D Cell Backdrop */
   const heroBgCanvas = document.getElementById('heroBgCanvas');
-  if (heroBgCanvas) SC.heroCell3D(heroBgCanvas);
+  if (heroBgCanvas && !(window.WAVE && window.WAVE.hero(heroBgCanvas, document.getElementById('top')))) {
+    SC.heroCell3D(heroBgCanvas);
+    document.querySelector('.hero-cap').remove();
+  }
 
   document.getElementById('heroContent').append(
     h('div', { class: 'hero-grid' },
@@ -163,17 +166,21 @@
       )
     );
 
-    /* 05: PEARL network */
-    const pCanvas = h('canvas');
-    const pBox = h('div', { class: 'lab-canvas-box' }, pCanvas);
+    /* 05: PEARL evidence map — 350 real factor–study pairs that rearrange between four views */
+    const pCanvas = h('canvas', { role: 'img', 'aria-label': 'Evidence map of 350 factor–study pairs across five domains. The full table is in the M4 details below.' });
+    const pTip = h('div', { class: 'pearl-tip' });
+    const pBox = h('div', { class: 'lab-canvas-box pearl-box' }, pCanvas, pTip);
+    const pTitle = h('h3', {}, ''), pText = h('p', { class: 'pearl-text' }, '');
+    const pViews = h('div', { class: 'presets' });
+    const key = (cls, t) => h('span', {}, h('i', { class: 'pk ' + cls }), t);
     const exp5 = h('div', { class: 'lab-grid' },
-      h('div', { class: 'lab-viz-col' }, pBox),
+      h('div', { class: 'lab-viz-col' }, pBox,
+        h('div', { class: 'pearl-key' }, key('pk-b', 'better control'), key('pk-p', 'poorer control'), key('pk-m', 'mixed'), key('pk-n', 'not significant'), h('span', {}, 'fainter = p < 0.10, p < 0.15'))),
       h('div', { class: 'lab-info-col' },
         h('div', {},
-          h('div', { class: 'tag-row mono' }, h('span', { class: 'tag-syn' }, 'Conceptual illustration'), h('span', { class: 'tag-exp' }, 'M4')),
-          h('h3', {}, 'Five-domain PEARL evidence map'),
-          h('p', {}, 'Conceptual network of the five PEARL domains—Physiology, Emotional, Autonomy, Relationships, and Lifestyle—organising 47 determinants and 297 tested associations across 63 paediatric type 1 diabetes studies.'),
-          h('div', { class: 'measured-box' }, 'In M4, 68% of physiology associations (101/148) reached significance versus 100% (26/26) for emotional wellbeing—the most consistent results coming from the smallest evidence base.')
+          h('div', { class: 'tag-row mono' }, h('span', { class: 'tag-syn' }, 'Review data'), h('span', { class: 'tag-exp' }, 'M4')),
+          pTitle, pText, pViews,
+          h('div', { class: 'measured-box' }, 'Each dot is one factor tested against a glycemic outcome in one study: 350 pairs, 48 factors, 57 studies.')
         ),
         h('div', {}, h('button', { class: 'btn', type: 'button', onclick: () => jumpToCase('M4') }, 'Open M4 →'))
       )
@@ -187,10 +194,10 @@
           bSub.textContent = `Dice ${dice.toFixed(3)} · shift: ${s > 0 ? '+' : ''}${s} px (dashed = reference)`;
         }
       })],
-      ['02 · Hologram → phase', exp2, () => window.VIZ.hologram(hCanvas)],
+      ['02 · Hologram → phase', exp2, () => (window.WAVE && window.WAVE.hologram(hCanvas)) || window.VIZ.hologram(hCanvas)],
       ['03 · Visual grounding', exp3, () => window.VIZ.grounding(gCanvas)],
       ['04 · Latency & stability', exp4, () => SC.controlLoop(cCanvas, { slider: latSlider, readout: latReadout })],
-      ['05 · PEARL network', exp5, () => SC.pearlNetwork(pCanvas)]
+      ['05 · PEARL evidence map', exp5, () => window.PEARL.lab(pCanvas, { tip: pTip, title: pTitle, text: pText, views: pViews })]
     ];
 
     defs.forEach(([label, el, initFn], idx) => {
@@ -220,11 +227,11 @@
   const RS = document.getElementById('research');
   RS.append(
     h('h2', {}, 'Research'),
-    h('p', { class: 'sec-sub' }, 'Four first-author manuscripts. ' + S.statusLine)
+    h('p', { class: 'sec-sub' }, 'Four first-author papers. ' + S.statusLine)
   );
   const fRow = h('div', { class: 'filter-row' });
   const cList = h('div', { class: 'case-list' });
-  [['all', 'All (4)'], ['accepted', 'Accepted (1)'], ['review', 'Under review (2)'], ['revision', 'Under revision (1)']].forEach(([key, label], i) => {
+  [['all', 'All (4)'], ['published', 'Published (1)'], ['review', 'Under review (2)'], ['revision', 'Under revision (1)']].forEach(([key, label], i) => {
     fRow.append(h('button', {
       class: 'f-btn' + (i === 0 ? ' on' : ''), type: 'button',
       onclick: e => {
@@ -242,7 +249,7 @@
     const drawer = h('div', { class: 'case-drawer' + (idx === 0 ? ' open' : '') },
       h('div', { class: 'case-drawer-in' },
         h('div', { class: 'case-detail-box' },
-          h('div', {}, chart(p.chart), h('ul', { class: 'case-notes' }, p.notes.map(n => h('li', {}, n)))),
+          h('div', {}, chart(p.chart), h('ul', { class: 'case-notes' }, p.notes.map(n => h('li', {}, n))), p.id === 'M4' ? window.PEARL.table() : null),
           h('div', {},
             h('div', { class: 'mono', style: 'font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em' }, 'Figures (click to enlarge)'),
             h('div', { class: 'case-figs' }, p.figs.map(f =>
@@ -278,6 +285,7 @@
             )),
             h('div', { class: 'case-actions' },
               toggleBtn,
+              p.doi ? h('a', { class: 'btn', href: p.doi, target: '_blank', rel: 'noopener' }, 'Read paper (open access) →') : null,
               p.code ? h('a', { class: 'btn', href: p.code, target: '_blank', rel: 'noopener' }, 'Code →') : null
             )
           )
@@ -414,7 +422,8 @@
       visitPill
     )
   );
-  SC.contactManifold3D(document.getElementById('contactCanvas'));
+  const cc = document.getElementById('contactCanvas');
+  if (!(window.WAVE && window.WAVE.waves(cc, document.getElementById('contact')))) SC.contactManifold3D(cc);
   (function initVisitorCounter() {
     const BASE = 1190, key = 'ui_site_visited';
     const url = sessionStorage.getItem(key)

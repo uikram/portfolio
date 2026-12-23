@@ -1,7 +1,7 @@
 /* Live, interactive canvas visuals (synthetic illustrations). Pause automatically when off-screen. */
 (function(){
   const DPR = Math.min(2, window.devicePixelRatio || 1);
-  const BG = ['#33445c', '#283750'];                 // mid-tone slate
+  const BG = ['#101b2e', '#0b1322'];
   const C = {teal:'#5eead4', amber:'#fbbf24', rose:'#fb7185', violet:'#c4b5fd', pink:'#f9a8d4', soft:'rgba(226,232,240,.6)', text:'#e2e8f0'};
   function setup(canvas){
     const ctx = canvas.getContext('2d');
