@@ -59,12 +59,16 @@ table,tbody,tr,td{display:block}thead{position:absolute;left:-999px}td{padding:0
 .lab .src{font-size:16px;line-height:1.45;color:var(--soft)}.lab .say{font-style:italic}.lab input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--accent)}.lab label{display:block}
 .lab dl{display:grid;grid-template-columns:1fr 1fr;gap:16px}.lab dt{font-size:17px;color:var(--soft)}.lab dd,.lab .big{font-size:44px;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.lab dl div:first-child dd,.lab .big{color:var(--accent)}
 #tr{width:100%;aspect-ratio:1;cursor:crosshair;touch-action:none}
-.cmp{position:relative;overflow:hidden;aspect-ratio:1;--x:50%}.cmp img{position:absolute;inset:0;width:100%;height:100%}.cmp .p{clip-path:inset(0 0 0 var(--x))}.cmp .o{opacity:0;transition:opacity .45s}.cmp.out .o{opacity:1}.cmp span{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;pointer-events:none}.cmp span::after{content:"";position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--accent)}.cmp input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}.cmp:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:3px}
+.cmp{position:relative;overflow:hidden;aspect-ratio:1;--x:50%}.cmp img{position:absolute;inset:0;width:100%;height:100%}.cmp .p{clip-path:inset(0 0 0 var(--x))}.cmp .o{opacity:0;transition:opacity .45s}.cmp.out .o{opacity:1}.cmp span{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;pointer-events:none}.cmp span::after{content:"";position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--accent)}.cmp{cursor:ew-resize;touch-action:pan-y;-webkit-user-select:none;user-select:none}.cmp input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}.cmp:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:3px}
 .cells{display:grid;grid-template-columns:repeat(10,1fr);gap:9px}.cells svg{width:100%}.cells circle{fill:none;stroke:#8f929b;stroke-width:1.6;transition:fill .35s,stroke .35s;transition-delay:var(--d)}.cells .on circle{stroke:var(--accent);fill:var(--accent)}.cells .on circle+circle{fill:#d99b92;stroke:#d99b92}
 #loop{width:100%;height:380px}
 .dots svg{width:100%;overflow:visible}.dots circle{pointer-events:all;cursor:pointer;transition:transform .9s cubic-bezier(.3,.7,.2,1),fill .4s,stroke .4s}.dots text{font:400 17px "STIX Two",serif;fill:var(--ink)}.k{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:17px}.k i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;border:1.5px solid}
 @media(max-width:760px){.lab{grid-template-columns:minmax(0,1fr);gap:22px}.tabs{gap:0 20px}#loop{height:260px}.lab .pad{padding:14px}}
 @media print{#lab{display:none}}
+.dots circle.sel{stroke:#1b1b1d;stroke-width:3px}#tip{scroll-margin:16px;min-height:3.2em}
+/* Touch screens: links at least 44px tall. Short screens: the drawing area must leave room to scroll. */
+@media(pointer:coarse){nav,nav div{row-gap:0}nav a{padding:10px 0;line-height:24px}.contact li{padding:0}.contact a{position:relative;display:inline-block;margin:10px 0;line-height:24px}.contact a::after{content:"";position:absolute;inset:-10px -8px}}
+@media(max-height:500px){#tr{display:block;margin:auto;width:min(100%,calc(100vh - 110px))}}
 </style>
 <script src="js/gsap.min.js"></script>
 <script src="js/ScrollTrigger.min.js"></script>
@@ -171,9 +175,12 @@ function onSize(el,fn){var w=0,t;new ResizeObserver(function(){if(!el.clientWidt
   $('#tc').addEventListener('click',function(){s.value=0;$('#tv').textContent='0 pixels';reset()});reset();
 })();
 /* Hologram to phase */
-(function(){var f=$('#cmp'),r=$('input',f),b=$$('#lab-holo [data-o]');function set(v){f.style.setProperty('--x',v+'%')}r.addEventListener('input',function(){if(window.gsap)gsap.killTweensOf(r);set(r.value)});
+(function(){var f=$('#cmp'),r=$('input',f),b=$$('#lab-holo [data-o]');function set(v){f.style.setProperty('--x',v+'%')}r.addEventListener('input',function(){set(r.value)});
+  var held=false,tw;function drag(e){var q=f.getBoundingClientRect();r.value=Math.max(0,Math.min(100,(e.clientX-q.left)/q.width*100));set(r.value)}
+  f.addEventListener('dragstart',function(e){e.preventDefault()});
+  f.addEventListener('pointerdown',function(e){if(e.button)return;held=true;if(tw)tw.kill();f.setPointerCapture(e.pointerId);drag(e)});f.addEventListener('pointermove',function(e){if(held)drag(e)});['pointerup','pointercancel'].forEach(function(n){f.addEventListener(n,function(){held=false})});
   b.forEach(function(q){q.addEventListener('click',function(){press(b,q);f.classList.toggle('out',q.dataset.o==='1')})});
-  document.addEventListener('lab',function(e){if(e.detail==='tab-holo'&&window.gsap&&!still){var o={v:92};gsap.to(o,{v:50,duration:1.3,ease:'power2.inOut',onUpdate:function(){if(document.activeElement===r)return;r.value=o.v;set(o.v)}})}})})();
+  document.addEventListener('lab',function(e){if(e.detail==='tab-holo'&&window.gsap&&!still){if(tw)tw.kill();var o={v:92};tw=gsap.to(o,{v:50,duration:1.3,ease:'power2.inOut',onUpdate:function(){if(document.activeElement===r)return;r.value=o.v;set(o.v)}})}})})();
 /* The new loss */
 (function(){
   var V=[[59.9,77.5],[84.9,91.0],[71.8,93.8]],f=$('#lab-loss'),m=0,l=0,mb=$$('[data-m]',f),lb=$$('[data-l]',f),c=$$('.cells span',f),o=c.map(function(_,i){return (i*37+11)%100});
@@ -205,7 +212,7 @@ function onSize(el,fn){var w=0,t;new ResizeObserver(function(){if(!el.clientWidt
   var KEY=[[['#96281b','#96281b','p < 0.05'],['none','#8f929b','not under 0.05']],[['#1d3263','#1d3263','better control'],['#96281b','#96281b','poorer control'],['#b9bbc2','#b9bbc2','mixed'],['none','#8f929b','no trend (p above 0.15)']]];
   function el(n,a){var q=document.createElementNS(NS,n);for(var k in a)q.setAttribute(k,a[k]);g.appendChild(q);return q}
   var lab=D.map(function(){return el('text',{x:0,'font-weight':'600'})}),cnt=D.map(function(){return el('text',{x:VW,'text-anchor':'end'})});
-  var dots=P.map(function(p){var c=el('circle',{r:4.9,'stroke-width':1.3});c.addEventListener('pointerenter',tell);c.addEventListener('click',tell);function tell(){$('#tip').textContent=p[3]+', '+D[p[0]].toLowerCase()+': '+(p[1]==='n'?'no trend':(p[1]==='b'?'better control':p[1]==='p'?'poorer control':'mixed')+(p[2]?', p < 0.05':', p between 0.05 and 0.15'))}return c});
+  var dots=P.map(function(p){var c=el('circle',{r:4.9,'stroke-width':1.3});c.addEventListener('pointerenter',tell);c.addEventListener('click',tell);function tell(e){if(e.pointerType==='touch')return;$('#tip').textContent=p[3]+', '+D[p[0]].toLowerCase()+': '+(p[1]==='n'?'no trend':(p[1]==='b'?'better control':p[1]==='p'?'poorer control':'mixed')+(p[2]?', p < 0.05':', p between 0.05 and 0.15'))}return c});
   function draw(v){var y=0,ord={b:0,p:1,m:2,n:3};
     O.forEach(function(d){var me=P.map(function(p,i){return i}).filter(function(i){return P[i][0]===d}).sort(function(a,c){return v?ord[P[a][1]]-ord[P[c][1]]||P[c][2]-P[a][2]:P[c][2]-P[a][2]}),s=me.filter(function(i){return P[i][2]}).length,n=me.length;
       lab[d].textContent=D[d];lab[d].setAttribute('y',y+15);cnt[d].setAttribute('y',y+15);
@@ -216,6 +223,11 @@ function onSize(el,fn){var w=0,t;new ResizeObserver(function(){if(!el.clientWidt
   b.forEach(function(q){q.addEventListener('click',function(){press(b,q);draw(+q.dataset.v)})});draw(0);
 })();
 
+/* 350 results on touch: a tap picks the nearest dot */
+(function(){var g=$('#lab-dots svg'),tip=$('#tip'),last;function mark(c){if(last)last.classList.remove('sel');last=c;c.classList.add('sel')}
+  $$('circle',g).forEach(function(c){c.addEventListener('pointerenter',function(e){if(e.pointerType!=='touch')mark(c)})});
+  g.addEventListener('click',function(e){var best,d=28;$$('circle',g).forEach(function(c){var q=c.getBoundingClientRect(),m=Math.hypot(q.left+q.width/2-e.clientX,q.top+q.height/2-e.clientY);if(m<d){d=m;best=c}});
+    if(!best)return;best.dispatchEvent(new Event('pointerenter'));tip.scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'})})})();
 })();
 </script>
 </body>
