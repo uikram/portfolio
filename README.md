@@ -1,7 +1,7 @@
 # Usama Ikram
 
 Graduate Researcher, [Intelligent Imaging and Vision Systems Laboratory](https://iivs.dgist.ac.kr/wordpress), [DGIST](https://www.dgist.ac.kr/), Republic of Korea  
-Advisor: Prof. Inkyu Moon
+Advisor: Prof. [Inkyu Moon](https://scholar.dgist.ac.kr/researcher/0996df41-a277-4a0e-b27f-cceb47712156)
 
 [Website](https://uikram.github.io/portfolio/) | [CV (PDF)](https://uikram.github.io/portfolio/assets/Usama_Ikram_CV.pdf) | [usamaikram@dgist.ac.kr](mailto:usamaikram@dgist.ac.kr) | [LinkedIn](https://www.linkedin.com/in/usamaikram/)
 
@@ -17,7 +17,7 @@ I am first author on all four. One is published, two are under review and one is
 
 ### [1] Segmentation that keeps a cell’s dry mass right
 
-**Usama Ikram**, Youhyun Kim, Inkyu Moon. *Physics-Aware Lightweight Segmentation for Quantitative Holographic Cell Analysis with Optical Mass Preservation.* Applied Physics B 133, 10 (2027). **Published**, open access. [Paper](https://doi.org/10.1007/s00340-026-08762-6) | [Code](https://github.com/uikram/Physics-Aware-Lightweight-Segmentation-for-Quantitative-Holographic-Cell-Analysis-with-Optical-Mass-)
+**Usama Ikram**, Youhyun Kim, [Inkyu Moon](https://scholar.dgist.ac.kr/researcher/0996df41-a277-4a0e-b27f-cceb47712156). *Physics-Aware Lightweight Segmentation for Quantitative Holographic Cell Analysis with Optical Mass Preservation.* Applied Physics B 133, 10 (2027). **Published**, open access. [Paper](https://doi.org/10.1007/s00340-026-08762-6) | [Code](https://github.com/uikram/Physics-Aware-Lightweight-Segmentation-for-Quantitative-Holographic-Cell-Analysis-with-Optical-Mass-)
 
 Dry mass is read from the phase inside a cell’s outline, so a small error in the outline changes the measurement. I added a loss term (cIPP) that keeps the phase inside each cell close to the reference, and tested it on EdgeSAM, MobileSAM and MobileNet-UNet in 315 training runs.
 
@@ -28,7 +28,7 @@ Dry mass is read from the phase inside a cell’s outline, so a small error in t
 
 ### [2] Raw hologram to phase and cell masks in one network
 
-**Usama Ikram**, Youhyun Kim, Inkyu Moon. *Joint Phase Reconstruction and Cell Segmentation from Raw Holograms for Per-Cell Dry-Mass Measurement.* Optics and Lasers in Engineering. **Under review**. [Code](https://github.com/uikram/End-to-End-Lightweight-Holographic-Reconstruction-and-Quantitative-Cell-Analysis)
+**Usama Ikram**, Youhyun Kim, [Inkyu Moon](https://scholar.dgist.ac.kr/researcher/0996df41-a277-4a0e-b27f-cceb47712156). *Joint Phase Reconstruction and Cell Segmentation from Raw Holograms for Per-Cell Dry-Mass Measurement.* Optics and Lasers in Engineering. **Under review**. [Code](https://github.com/uikram/End-to-End-Lightweight-Holographic-Reconstruction-and-Quantitative-Cell-Analysis)
 
 One network with 9.6M parameters takes a raw hologram and returns the phase map and the cell mask. A fixed calculation then gives the dry mass of each cell. The data are 800 fields of three human cancer cell lines, under control conditions and four drugs.
 
@@ -41,7 +41,7 @@ One network with 9.6M parameters takes a raw hologram and returns the phase map 
 
 ### [3] When a vision-language model is too slow for a control loop
 
-**Usama Ikram**, Youhyun Kim, Inkyu Moon. *Delay-Aware Deployability of Multimodal Foundation Models for Real-Time Human-Robot Interaction.* IEEE Transactions on Human-Machine Systems. **Under review**. [Code](https://github.com/uikram/Delay_Aware_Deployability_Proof)
+**Usama Ikram**, Youhyun Kim, [Inkyu Moon](https://scholar.dgist.ac.kr/researcher/0996df41-a277-4a0e-b27f-cceb47712156). *Delay-Aware Deployability of Multimodal Foundation Models for Real-Time Human-Robot Interaction.* IEEE Transactions on Human-Machine Systems. **Under review**. [Code](https://github.com/uikram/Delay_Aware_Deployability_Proof)
 
 Model delay can make a control loop unstable. I derived the longest delay the loop can take, using a Padé approximation and the Routh–Hurwitz criterion, and compared CLIP, LoRA-CLIP and a generative Frozen Prefix-LM against it. This was checked in simulation, not on a robot.
 
@@ -52,7 +52,7 @@ Model delay can make a control loop unstable. I derived the longest delay the lo
 
 ### [4] What has been linked to blood glucose in children with type 1 diabetes
 
-**Usama Ikram**†, Abey Jose, Francisca C. Eyzaguirre, Alejandro Mac Cawley. *Determinants of Glycemic Outcomes in Children and Adolescents with Type 1 Diabetes: A Systematic Review and Evidence Map.* Pediatric Diabetes. **Under revision**. PROSPERO CRD420251045872.
+**Usama Ikram**†, [Abey Jose](https://pure.ul.ie/en/persons/abey-jose/), Francisca C. Eyzaguirre, [Alejandro Mac Cawley](https://sites.google.com/ing.puc.cl/amaccawley/inicio). *Determinants of Glycemic Outcomes in Children and Adolescents with Type 1 Diabetes: A Systematic Review and Evidence Map.* Pediatric Diabetes. **Under revision**. PROSPERO CRD420251045872.
 
 A systematic review of 57 studies, chosen from 5,406 records and reported to PRISMA 2020. It maps how many studies tested each factor, in which direction, and how often the result was significant. The PEARL framework sorts 48 factors into 12 sub-domains and five domains, with 350 factor-study pairs.
 
@@ -71,7 +71,7 @@ A systematic review of 57 studies, chosen from 5,406 records and reported to PRI
 ## Current work
 
 - **From raw hologram to dry mass.** A new paper about one small neural network that goes straight from a raw hologram to the dry mass of each cancer cell. I want to know where dry-mass information is lost on the way, and if training that protects the integrated phase can reduce the loss. The results are not final.
-- **Reliability-aware prioritisation of type 1 diabetes patients.** With Prof. Alejandro Mac Cawley: prioritising patients for appointments by clinical need rather than waiting time, using the public MetaboNet dataset. Ongoing, no results yet.
+- **Reliability-aware prioritisation of type 1 diabetes patients.** With Prof. [Alejandro Mac Cawley](https://sites.google.com/ing.puc.cl/amaccawley/inicio): prioritising patients for appointments by clinical need rather than waiting time, using the public MetaboNet dataset. Ongoing, no results yet.
 
 ## Live lab
 
@@ -89,7 +89,7 @@ The [live lab](https://uikram.github.io/portfolio/#lab) on the website has five 
 ## Education and honours
 
 - **MS in Artificial Intelligence**, DGIST, Aug 2025 – Aug 2027 (expected). GPA 3.90 / 4.30. Coursework: Optical Signal Processing (A+), Biomedical Programming (A+), Convex Optimization (A0), Deep Learning Lab (A0), Vision/Image Processing (A0).
-- **Bachelor of Electrical Engineering**, NUST, Pakistan, Sep 2019 – Jun 2023. CGPA 3.27 / 4.00. Thesis (A): [early detection of Alzheimer’s disease on edge devices](https://github.com/uikram/Early-Detection-of-Alzheimer-s-Disease), advised by Dr Ahsan Shahzad.
+- **Bachelor of Electrical Engineering**, NUST, Pakistan, Sep 2019 – Jun 2023. CGPA 3.27 / 4.00. Thesis (A): [early detection of Alzheimer’s disease on edge devices](https://github.com/uikram/Early-Detection-of-Alzheimer-s-Disease), advised by Dr [Ahsan Shahzad](https://ceme.nust.edu.pk/faculty/ahsan-shahzad/).
 - DGIST Government Scholarship, Aug 2025 – Present
 - Certificate of Excellence, IoT Research and Development, Deep Chain Solutions, 2024
 - Certificate of Appreciation, Artificial Intelligence Department, Deep Chain Solutions, 2023
