@@ -1,13 +1,12 @@
 # Usama Ikram
 
-Graduate Researcher, [Intelligent Imaging and Vision Systems Laboratory](https://iivs.dgist.ac.kr/wordpress), [DGIST](https://www.dgist.ac.kr/), Republic of Korea  
-Advisor: Prof. [Inkyu Moon](https://scholar.dgist.ac.kr/researcher/0996df41-a277-4a0e-b27f-cceb47712156)
+Graduate Researcher, [Intelligent Imaging and Vision Systems Laboratory](https://iivs.dgist.ac.kr/wordpress), [DGIST](https://www.dgist.ac.kr/), Republic of Korea
 
 [Website](https://uikram.github.io/portfolio/) | [CV (PDF)](https://uikram.github.io/portfolio/assets/Usama_Ikram_CV.pdf) | [usamaikram@dgist.ac.kr](mailto:usamaikram@dgist.ac.kr) | [LinkedIn](https://www.linkedin.com/in/usamaikram/)
 
 I build and test imaging and vision-language models. I check whether they work for their actual use, such as measuring a cell’s dry mass or responding in time inside a control loop. I want to work on multimodal AI for healthcare and the life sciences.
 
-My work adapts large pretrained models to new domains and then checks what they keep, what they lose, and whether they hold up where they are used. Before my MS, I spent almost two years in industry building computer vision, time-series and embedded AI systems.
+My work adapts large pretrained models to new domains and then checks what they keep, what they lose, and whether they hold up where they are used. Before DGIST, I spent almost two years in industry building computer vision, time-series and embedded AI systems.
 
 I am open to international collaborations.
 
@@ -17,7 +16,7 @@ I am first author on all three. One is published and two are under review. † m
 
 ### [1] Segmentation that keeps a cell’s dry mass right
 
-**Usama Ikram**, Youhyun Kim, [Inkyu Moon](https://scholar.dgist.ac.kr/researcher/0996df41-a277-4a0e-b27f-cceb47712156). *Physics-Aware Lightweight Segmentation for Quantitative Holographic Cell Analysis with Optical Mass Preservation.* Applied Physics B 133, 10 (2027). **Published**, open access. [Paper](https://doi.org/10.1007/s00340-026-08762-6) | [Code](https://github.com/uikram/Physics-Aware-Lightweight-Segmentation-for-Quantitative-Holographic-Cell-Analysis-with-Optical-Mass-)
+**Usama Ikram**, Youhyun Kim, Inkyu Moon. *Physics-Aware Lightweight Segmentation for Quantitative Holographic Cell Analysis with Optical Mass Preservation.* Applied Physics B 133, 10 (2027). **Published**, open access. [Paper](https://doi.org/10.1007/s00340-026-08762-6) | [Code](https://github.com/uikram/Physics-Aware-Lightweight-Segmentation-for-Quantitative-Holographic-Cell-Analysis-with-Optical-Mass-)
 
 Dry mass is read from the phase inside a cell’s outline, so a small error in the outline changes the measurement. I added a loss term (cIPP) that keeps the phase inside each cell close to the reference, and tested it on EdgeSAM, MobileSAM and MobileNet-UNet in 315 training runs.
 
@@ -28,7 +27,7 @@ Dry mass is read from the phase inside a cell’s outline, so a small error in t
 
 ### [2] When a vision-language model is too slow for a control loop
 
-**Usama Ikram**, Youhyun Kim, [Inkyu Moon](https://scholar.dgist.ac.kr/researcher/0996df41-a277-4a0e-b27f-cceb47712156). *Delay-Aware Deployability of Multimodal Foundation Models for Real-Time Human-Robot Interaction.* IEEE Transactions on Human-Machine Systems. **Under review**. [Code](https://github.com/uikram/Delay_Aware_Deployability_Proof)
+**Usama Ikram**, Youhyun Kim, Inkyu Moon. *Delay-Aware Deployability of Multimodal Foundation Models for Real-Time Human-Robot Interaction.* IEEE Transactions on Human-Machine Systems. **Under review**. [Code](https://github.com/uikram/Delay_Aware_Deployability_Proof)
 
 Model delay can make a control loop unstable. I derived the longest delay the loop can take, using a Padé approximation and the Routh–Hurwitz criterion, and compared CLIP, LoRA-CLIP and a generative Frozen Prefix-LM against it. This was checked in simulation, not on a robot.
 
@@ -57,7 +56,7 @@ A systematic review of 57 studies, chosen from 5,406 records and reported to PRI
 
 ## Current work
 
-- **From raw hologram to dry mass.** A new paper about one small neural network that goes straight from a raw hologram to the dry mass of each cancer cell. I want to know where dry-mass information is lost on the way, and if training that protects the integrated phase can reduce the loss. The paper is in preparation and the results are not final.
+- **From raw hologram to dry mass.** A new paper about one small neural network that goes straight from a raw hologram to the dry mass of each cancer cell. I want to know where dry-mass information is lost on the way, and if training that protects the integrated phase can reduce the loss.
 - **Reliability-aware prioritisation of type 1 diabetes patients.** With Prof. [Alejandro Mac Cawley](https://sites.google.com/ing.puc.cl/amaccawley/inicio): prioritising patients for appointments by clinical need rather than waiting time, using the public MetaboNet dataset. Ongoing, no results yet.
 
 ## Live lab
@@ -75,7 +74,6 @@ The [live lab](https://uikram.github.io/portfolio/#lab) on the website has five 
 
 ## Education and honours
 
-- **MS in Artificial Intelligence**, DGIST, Aug 2025 – Aug 2027 (expected). GPA 3.90 / 4.30. Coursework: Optical Signal Processing (A+), Biomedical Programming (A+), Convex Optimization (A0), Deep Learning Lab (A0), Vision/Image Processing (A0).
 - **Bachelor of Electrical Engineering**, NUST, Pakistan, Sep 2019 – Jun 2023. CGPA 3.27 / 4.00. Thesis (A): [early detection of Alzheimer’s disease on edge devices](https://github.com/uikram/Early-Detection-of-Alzheimer-s-Disease), advised by Dr [Ahsan Shahzad](https://ceme.nust.edu.pk/faculty/ahsan-shahzad/).
 - DGIST Government Scholarship, Aug 2025 – Present
 - Certificate of Excellence, IoT Research and Development, Deep Chain Solutions, 2024
