@@ -13,7 +13,7 @@ I am open to international collaborations.
 
 ## Publications and manuscripts
 
-I am first author on all four. One is published, two are under review and one is under revision. † marks the corresponding author where it is me.
+I am first author on all three. One is published and two are under review. † marks the corresponding author where it is me.
 
 ### [1] Segmentation that keeps a cell’s dry mass right
 
@@ -26,20 +26,7 @@ Dry mass is read from the phase inside a cell’s outline, so a small error in t
 - At its selected rank, MobileNet-UNet measured phase best (93.4% of cells within 5%) but lost two or three of the four cell classes in two of three seeds. MobileSAM reached 90.9% and kept all four classes in every seed.
 - Over 47 days of blood storage, the predicted dry mass drifted away from the reference. Without a reference, this could be mistaken for a biological change.
 
-### [2] Raw hologram to phase and cell masks in one network
-
-**Usama Ikram**, Youhyun Kim, [Inkyu Moon](https://scholar.dgist.ac.kr/researcher/0996df41-a277-4a0e-b27f-cceb47712156). *Joint Phase Reconstruction and Cell Segmentation from Raw Holograms for Per-Cell Dry-Mass Measurement.* Optics and Lasers in Engineering. **Under review**. [Code](https://github.com/uikram/End-to-End-Lightweight-Holographic-Reconstruction-and-Quantitative-Cell-Analysis)
-
-One network with 9.6M parameters takes a raw hologram and returns the phase map and the cell mask. A fixed calculation then gives the dry mass of each cell. The data are 800 fields of three human cancer cell lines, under control conditions and four drugs.
-
-- Dry-mass error on matched cells was 17.4%, against 22.0% for the classical pipeline I tested, at similar Dice.
-- The network found 91.2% of the cells inside the field but only 21.2% of those at its edge (59.3% overall).
-- On in-line holograms, one training run recovered the phase at r = 0.867. The classical reconstruction I tested gave r = −0.21.
-- Moving every reference outline out by one pixel changed the dry mass by 4.8% while Dice stayed at 0.974.
-- Two loss terms meant to protect the measurement made the dry-mass error slightly worse. The paper reports this too.
-- The network runs in 8.39 ms per field on an RTX A5000 (ONNX Runtime, FP16).
-
-### [3] When a vision-language model is too slow for a control loop
+### [2] When a vision-language model is too slow for a control loop
 
 **Usama Ikram**, Youhyun Kim, [Inkyu Moon](https://scholar.dgist.ac.kr/researcher/0996df41-a277-4a0e-b27f-cceb47712156). *Delay-Aware Deployability of Multimodal Foundation Models for Real-Time Human-Robot Interaction.* IEEE Transactions on Human-Machine Systems. **Under review**. [Code](https://github.com/uikram/Delay_Aware_Deployability_Proof)
 
@@ -50,9 +37,9 @@ Model delay can make a control loop unstable. I derived the longest delay the lo
 - Linear-probe accuracy, averaged over five datasets, was 85.95% for CLIP, 85.69% for LoRA-CLIP and 51.25% for the generative model.
 - With LoRA, zero-shot accuracy rose by 6.05 points on EuroSAT and fell by 4.37 points on average on the other four datasets.
 
-### [4] What has been linked to blood glucose in children with type 1 diabetes
+### [3] What has been linked to blood glucose in children with type 1 diabetes
 
-**Usama Ikram**†, [Abey Jose](https://pure.ul.ie/en/persons/abey-jose/), Francisca C. Eyzaguirre, [Alejandro Mac Cawley](https://sites.google.com/ing.puc.cl/amaccawley/inicio). *Determinants of Glycemic Outcomes in Children and Adolescents with Type 1 Diabetes: A Systematic Review and Evidence Map.* Pediatric Diabetes. **Under revision**. PROSPERO CRD420251045872.
+**Usama Ikram**†, [Abey Jose](https://pure.ul.ie/en/persons/abey-jose/), Francisca C. Eyzaguirre, [Alejandro Mac Cawley](https://sites.google.com/ing.puc.cl/amaccawley/inicio). *Determinants of Glycemic Outcomes in Children and Adolescents with Type 1 Diabetes: A Systematic Review and Evidence Map.* Pediatric Diabetes. **Under review** (revised version submitted). PROSPERO CRD420251045872.
 
 A systematic review of 57 studies, chosen from 5,406 records and reported to PRISMA 2020. It maps how many studies tested each factor, in which direction, and how often the result was significant. The PEARL framework sorts 48 factors into 12 sub-domains and five domains, with 350 factor-study pairs.
 
@@ -70,19 +57,19 @@ A systematic review of 57 studies, chosen from 5,406 records and reported to PRI
 
 ## Current work
 
-- **From raw hologram to dry mass.** A new paper about one small neural network that goes straight from a raw hologram to the dry mass of each cancer cell. I want to know where dry-mass information is lost on the way, and if training that protects the integrated phase can reduce the loss. The results are not final.
+- **From raw hologram to dry mass.** A new paper about one small neural network that goes straight from a raw hologram to the dry mass of each cancer cell. I want to know where dry-mass information is lost on the way, and if training that protects the integrated phase can reduce the loss. The paper is in preparation and the results are not final.
 - **Reliability-aware prioritisation of type 1 diabetes patients.** With Prof. [Alejandro Mac Cawley](https://sites.google.com/ing.puc.cl/amaccawley/inicio): prioritising patients for appointments by clinical need rather than waiting time, using the public MetaboNet dataset. Ongoing, no results yet.
 
 ## Live lab
 
-The [live lab](https://uikram.github.io/portfolio/#lab) on the website has five things to try: trace a cell and compare your dry mass with the network’s, uncover the phase behind a real hologram, switch the new loss on and off, add delay to a control loop, and sort the 350 results of the review.
+The [live lab](https://uikram.github.io/portfolio/#lab) on the website has five things to try: trace a cell and compare your dry mass with an early version of my network’s, uncover the phase behind a real hologram, switch the new loss on and off, add delay to a control loop, and sort the 350 results of the review.
 
 ## Experience
 
 | Dates | Position | Work |
 |---|---|---|
 | Aug 2025 – Present | Graduate Researcher, IIVS Laboratory, DGIST | Segmentation and hologram reconstruction for quantitative phase imaging; accuracy and latency of vision-language models inside control loops |
-| Aug 2025 – Present | International collaboration, PUC Chile and University of Limerick | Led the systematic review in [4]; ongoing work on patient prioritisation |
+| Aug 2025 – Present | International collaboration, PUC Chile and University of Limerick | Led the systematic review in [3]; ongoing work on patient prioritisation |
 | Jul 2025 – Sep 2025 | AI and ML Scientist, NASTP, Rawalpindi | YOLO detection and region-of-interest segmentation for defence surveillance; on-device inference on RK3588 boards; an LLM-based system for scoring applicants |
 | Jul 2023 – Mar 2025 | AI Research Engineer, Deep Chain Solutions, Islamabad | CNN, LSTM and autoencoder models for time-series forecasting; fault and defect detection on injection-moulding machines; Bluetooth trilateration |
 
