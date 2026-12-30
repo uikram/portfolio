@@ -1,8 +1,8 @@
 # Usama Ikram
 
-Graduate Researcher, [Intelligent Imaging and Vision Systems Laboratory](https://iivs.dgist.ac.kr/wordpress), [DGIST](https://www.dgist.ac.kr/), Republic of Korea
+Graduate Researcher, [DGIST](https://www.dgist.ac.kr/), Republic of Korea
 
-[Website](https://uikram.github.io/portfolio/) | [CV (PDF)](https://uikram.github.io/portfolio/assets/Usama_Ikram_CV.pdf) | [usamaikram@dgist.ac.kr](mailto:usamaikram@dgist.ac.kr) | [LinkedIn](https://www.linkedin.com/in/usamaikram/)
+[Website](https://uikram.github.io/portfolio/) | [CV (PDF)](https://uikram.github.io/portfolio/assets/Usama_Ikram_CV.pdf) | [osama.ikram007@gmail.com](mailto:osama.ikram007@gmail.com) | [LinkedIn](https://www.linkedin.com/in/usamaikram/)
 
 I build and test imaging and vision-language models. I check whether they work for their actual use, such as measuring a cell’s dry mass or responding in time inside a control loop. I want to work on multimodal AI for healthcare and the life sciences.
 
@@ -67,7 +67,7 @@ The [live lab](https://uikram.github.io/portfolio/#lab) on the website has five 
 
 | Dates | Position | Work |
 |---|---|---|
-| Aug 2025 – Present | Graduate Researcher, IIVS Laboratory, DGIST | Segmentation and hologram reconstruction for quantitative phase imaging; accuracy and latency of vision-language models inside control loops |
+| Aug 2025 – Dec 2026 | Graduate Researcher, DGIST | Segmentation and hologram reconstruction for quantitative phase imaging; accuracy and latency of vision-language models inside control loops |
 | Aug 2025 – Present | International collaboration, PUC Chile and University of Limerick | Led the systematic review in [3]; ongoing work on patient prioritisation |
 | Jul 2025 – Sep 2025 | AI and ML Scientist, NASTP, Rawalpindi | YOLO detection and region-of-interest segmentation for defence surveillance; on-device inference on RK3588 boards; an LLM-based system for scoring applicants |
 | Jul 2023 – Mar 2025 | AI Research Engineer, Deep Chain Solutions, Islamabad | CNN, LSTM and autoencoder models for time-series forecasting; fault and defect detection on injection-moulding machines; Bluetooth trilateration |
