@@ -75,7 +75,6 @@ The [live lab](https://uikram.github.io/portfolio/#lab) on the website has five 
 ## Education and honours
 
 - **Bachelor of Electrical Engineering**, NUST, Pakistan, Sep 2019 – Jun 2023. CGPA 3.27 / 4.00. Thesis (A): [early detection of Alzheimer’s disease on edge devices](https://github.com/uikram/Early-Detection-of-Alzheimer-s-Disease), advised by Dr [Ahsan Shahzad](https://ceme.nust.edu.pk/faculty/ahsan-shahzad/).
-- DGIST Government Scholarship, Aug 2025 – Present
 - Certificate of Excellence, IoT Research and Development, Deep Chain Solutions, 2024
 - Certificate of Appreciation, Artificial Intelligence Department, Deep Chain Solutions, 2023
 
