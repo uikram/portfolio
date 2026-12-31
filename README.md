@@ -2,7 +2,7 @@
 
 Graduate Researcher, [DGIST](https://www.dgist.ac.kr/), Republic of Korea
 
-[Website](https://uikram.github.io/portfolio/) | [CV (PDF)](https://uikram.github.io/portfolio/assets/Usama_Ikram_CV.pdf) | [osama.ikram007@gmail.com](mailto:osama.ikram007@gmail.com) | [LinkedIn](https://www.linkedin.com/in/usamaikram/)
+[Website](https://uikram.github.io/portfolio/) | [osama.ikram007@gmail.com](mailto:osama.ikram007@gmail.com) | [LinkedIn](https://www.linkedin.com/in/usamaikram/)
 
 I build and test imaging and vision-language models. I check whether they work for their actual use, such as measuring a cell’s dry mass or responding in time inside a control loop. I want to work on multimodal AI for healthcare and the life sciences.
 
@@ -100,7 +100,6 @@ This is the source of my website. It is a static page with no build step, so ope
 ├── js/                       # GSAP and ScrollTrigger
 ├── fonts/                    # STIX Two Text and its licence
 ├── assets/
-│   ├── Usama_Ikram_CV.pdf    # Curriculum Vitae (PDF)
 │   ├── favicon.svg           # Browser tab icon
 │   ├── favicon-32.png        # Tab icon for browsers without SVG support
 │   └── apple-touch-icon.png  # Icon for phone home screens
